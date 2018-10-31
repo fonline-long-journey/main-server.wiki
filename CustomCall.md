@@ -24,7 +24,7 @@
 * `GetLanguage` - возвращает `Client->CurLang.NameStr`
 * `SetLanguage tag` - устанавливает текущий язык клиента в <tag>
 * `SetResolution width height` - меняет разрешение экрана клиента
-* `Command commandId arg1 ... argN`: Вызывает [серверную команду](http://docs.fonline.ru/commands.html) с заданными аргументами.
+* `Command commandId arg1 ... argN`: Вызывает [серверную команду](http://docs.fonline.ru/commands.html) с заданными аргументами, возвращает результат вызова.
 * `ConsoleMessage message` - вызывает `Client->Net_SendText( <message>, SAY_NORM );`
 * `ChangeSlot` - переключает слот основной руки
 * `UseMainItem` - использует айтем в основном слоте (в текущем режиме); все равно что клик по нему в GUIMain
