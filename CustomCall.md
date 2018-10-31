@@ -24,44 +24,7 @@
 * `GetLanguage` - возвращает `Client->CurLang.NameStr`
 * `SetLanguage tag` - устанавливает текущий язык клиента в <tag>
 * `SetResolution width height` - меняет разрешение экрана клиента
-* `Command commandId args...`: Вызывает серверную команду с аргументами. `commandId<int>`:
-1. COMMAND_EXIT
-2. COMMAND_MYINFO
-3. COMMAND_GAMEINFO
-4. COMMAND_CRITID
-5. COMMAND_MOVECRIT
-6. COMMAND_KILLCRIT
-7. COMMAND_DISCONCRIT
-8. COMMAND_TOGLOBAL
-9. COMMAND_RESPAWN
-10. COMMAND_PARAM
-11. COMMAND_GETACCESS
-12. COMMAND_ADDITEM
-13. COMMAND_CRASH
-14. COMMAND_ADDITEM_SELF
-15. COMMAND_ADDNPC
-16. COMMAND_ADDLOCATION
-17. COMMAND_RELOADSCRIPTS
-18. COMMAND_LOADSCRIPT
-19. COMMAND_RELOAD_CLIENT_SCRIPTS
-20. COMMAND_RUNSCRIPT
-21. COMMAND_RELOADLOCATIONS
-22. COMMAND_LOADLOCATION
-23. COMMAND_RELOADMAPS
-24. COMMAND_LOADMAP
-25. COMMAND_REGENMAP
-26. COMMAND_RELOADDIALOGS
-27. COMMAND_LOADDIALOG
-28. COMMAND_RELOADTEXTS
-29. COMMAND_RELOADAI
-30. COMMAND_CHECKVAR
-31. COMMAND_SETVAR
-32. COMMAND_SETTIME
-33. COMMAND_BAN
-24. COMMAND_DELETE_ACCOUNT
-25. COMMAND_CHANGE_PASSWORD
-26. COMMAND_DROP_UID
-27. COMMAND_LOG
+* `Command commandId arg1 ... argN`: Вызывает [серверную команду](http://docs.fonline.ru/commands.html) с заданными аргументами.
 * `ConsoleMessage message` - вызывает `Client->Net_SendText( <message>, SAY_NORM );`
 * `ChangeSlot` - переключает слот основной руки
 * `UseMainItem` - использует айтем в основном слоте (в текущем режиме); все равно что клик по нему в GUIMain
