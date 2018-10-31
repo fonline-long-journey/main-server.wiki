@@ -24,38 +24,44 @@
 * `GetLanguage` - возвращает `Client->CurLang.NameStr`
 * `SetLanguage tag` - устанавливает текущий язык клиента в <tag>
 * `SetResolution width height` - меняет разрешение экрана клиента
-* `Command`: Пока не ясно, сурс:
-```cpp
-       char str[ MAX_FOTEXT ] = { 0 };
-
-        for( uint i = 1, j = (uint) args.size(); i < j; i++ )
-        {
-            if( i > 1 )
-                Str::Append( str, " " );
-            Str::Append( str, args[ i ].c_str() );
-        }
-
-        static char buf[ MAX_FOTEXT ];
-        static char buf_separator[ MAX_FOTEXT ];
-        struct LogCB
-        {
-            static void Message( const char* msg )
-            {
-                if( Str::Length( buf ) > 0 && Str::Length( buf_separator ) > 0 )
-                    Str::Append( buf, buf_separator );
-
-                Str::Append( buf, msg );
-            }
-        };
-
-        Str::Copy( buf, "" );
-        Str::Copy( buf_separator, separator.c_str() );
-
-        if( !PackCommand( str, Self->Bout, LogCB::Message, Client->Chosen->Name->c_str() ) )
-            return ScriptString::Create( "UNKNOWN" );
-
-        return ScriptString::Create( buf );
-```
+* `Command commandId args...`: Вызывает серверную команду с аргументами. `commandId<int>`:
+1. COMMAND_EXIT
+2. COMMAND_MYINFO
+3. COMMAND_GAMEINFO
+4. COMMAND_CRITID
+5. COMMAND_MOVECRIT
+6. COMMAND_KILLCRIT
+7. COMMAND_DISCONCRIT
+8. COMMAND_TOGLOBAL
+9. COMMAND_RESPAWN
+10. COMMAND_PARAM
+11. COMMAND_GETACCESS
+12. COMMAND_ADDITEM
+13. COMMAND_CRASH
+14. COMMAND_ADDITEM_SELF
+15. COMMAND_ADDNPC
+16. COMMAND_ADDLOCATION
+17. COMMAND_RELOADSCRIPTS
+18. COMMAND_LOADSCRIPT
+19. COMMAND_RELOAD_CLIENT_SCRIPTS
+20. COMMAND_RUNSCRIPT
+21. COMMAND_RELOADLOCATIONS
+22. COMMAND_LOADLOCATION
+23. COMMAND_RELOADMAPS
+24. COMMAND_LOADMAP
+25. COMMAND_REGENMAP
+26. COMMAND_RELOADDIALOGS
+27. COMMAND_LOADDIALOG
+28. COMMAND_RELOADTEXTS
+29. COMMAND_RELOADAI
+30. COMMAND_CHECKVAR
+31. COMMAND_SETVAR
+32. COMMAND_SETTIME
+33. COMMAND_BAN
+24. COMMAND_DELETE_ACCOUNT
+25. COMMAND_CHANGE_PASSWORD
+26. COMMAND_DROP_UID
+27. COMMAND_LOG
 * `ConsoleMessage message` - вызывает `Client->Net_SendText( <message>, SAY_NORM );`
 * `ChangeSlot` - переключает слот основной руки
 * `UseMainItem` - использует айтем в основном слоте (в текущем режиме); все равно что клик по нему в GUIMain
