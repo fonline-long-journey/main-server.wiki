@@ -51,9 +51,29 @@
         Str::Copy( buf, "" );
         Str::Copy( buf_separator, separator.c_str() );
 
-        if( !PackCommand( str, Self->Bout, LogCB::Message, Self->Chosen->Name->c_str() ) )
+        if( !PackCommand( str, Self->Bout, LogCB::Message, Client->Chosen->Name->c_str() ) )
             return ScriptString::Create( "UNKNOWN" );
 
         return ScriptString::Create( buf );
 ```
-
+* `ConsoleMessage message` - вызывает `Client->Net_SendText( <message>, SAY_NORM );`
+* `ChangeSlot` - переключает слот основной руки
+* `UseMainItem` - использует айтем в основном слоте (в текущем режиме); все равно что клик по нему в GUIMain
+* `IsTurnBasedMyTurn` - возвращает "true" (`Client->IsTurnBasedMyTurn()`) или "false" если сейчас ход игрока
+* `EndTurn` - завершает ход игрока
+* `EndCombat` - завершает пошаговый бой
+* `NextItemMode` - переключает режим использования предмета в активной руке
+* `GameLMouseDown` - вызывает `Client->GameLMouseDown()` (форсит нажатие ЛКМ?)
+* `GameLMouseUp` - аналогично предыдущему (отжатие)
+* `NextCursor` - переключается между курсором перемещения и клика (в бою к ним добавляется боевой курсор)
+* `IsCurInInterface` - возвращает "true"/"false" если курсор подсвечивает элемент на слое интерфейса
+* `TryPickItemOnGround` - принуждает игрока поднять предмет из-под ног
+* `ProcessMouseScroll` - вызывает `Client->ProcessMouseScroll()`
+* `LMenuDraw` - вызывает отрисовку попап-меню курсора
+* `CurDraw` - вызывает `Client->CurDraw()`
+* `CurDrawHand` - `Client->CurDrawHand()`
+* `SetMousePos x y` - двигает курсор на экранные координаты <x>,<y>
+* `SplitDrop itemId` - вызывает окно выбора количества выбрасываемого на SLOT_GROUND стак-предмета 
+* `InvItemInfo` - возвращает `Client->InvItemInfo` (инфа о предмете инвентаря под курсором?)
+* `IsLMenu` - возвращает "true"/"false" в зависимости от того, вызвано ли попап-меню курсора
+* `LMenuTryActivate` - пытается открыть попап-меню курсора
