@@ -25,7 +25,7 @@
 * `SetLanguage tag` - устанавливает текущий язык клиента в <tag>
 * `SetResolution width height` - меняет разрешение экрана клиента
 * `Command`: Пока не ясно, сурс:
-```
+```cpp
        char str[ MAX_FOTEXT ] = { 0 };
 
         for( uint i = 1, j = (uint) args.size(); i < j; i++ )
